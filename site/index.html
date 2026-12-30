@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skills</title>
-<meta name="description" content="Skills for AI agents, each with its exact version, its licence, who made it, where it comes from and what was checked.">
+<meta name="description" content="Skills for AI agents, each with its exact version, its licence, who made it, what it asks for and what was checked.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skills">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://skills.sovereignweb.site/">
 <meta property="og:title" content="Skills">
-<meta property="og:description" content="Skills for AI agents, each with its exact version, its licence, who made it, where it comes from and what was checked.">
+<meta property="og:description" content="Skills for AI agents, each with its exact version, its licence, who made it, what it asks for and what was checked.">
 <meta property="og:image" content="https://skills.sovereignweb.site/assets/share/card-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Skills">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Skills">
-<meta name="twitter:description" content="Skills for AI agents, each with its exact version, its licence, who made it, where it comes from and what was checked.">
+<meta name="twitter:description" content="Skills for AI agents, each with its exact version, its licence, who made it, what it asks for and what was checked.">
 <meta name="twitter:image" content="https://skills.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://skills.sovereignweb.site/">
 <style>
@@ -58,9 +58,12 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 .site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}
 @media (max-width:40rem){.own{margin:0;width:100%}}
 h2{font-size:1.25rem;margin:2rem 0 .5rem}ol,ul.plain{color:var(--muted);padding-left:1.2rem}li{margin:.35rem 0}
-pre{background:rgba(127,127,127,.1);padding:.8rem 1rem;border-radius:6px;white-space:pre-wrap;font-size:.9rem;color:var(--fg)}
+pre{background:rgba(127,127,127,.1);padding:.8rem 1rem;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;color:var(--fg)}
 code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
 @media (max-width:599px){footer,.family-credit,.family,.site-links{font-size:15px}}
+.box{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:1rem 1.2rem;margin:1.5rem 0}
+.box h2{margin-top:0}.box h3,main h3{font-size:1rem;margin:1.2rem 0 .3rem}dl{margin:0}dt{font-weight:600;margin-top:.6rem}dd{margin:0;color:var(--muted);overflow-wrap:anywhere}dd p{margin:0 0 .3rem}
+details{margin:1rem 0}summary{cursor:pointer}ul.plain li{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -91,9 +94,17 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
 </header>
 <main id="main">
 <div class="mark">skills.sovereignweb.site</div>
-<h1>Skills</h1>
-<p>Skills for AI agents, each with its exact version, its licence, who made it, where it comes from and what was checked.</p>
-<p>This site was made by one request to the Sovereign Website pipeline. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
+<h1>Skills for your agent. Look first, then load.</h1>
+<p>A skill is a folder with instructions that your agent follows. It runs with your permissions, and can do what you can. So each skill here says who made it, what it asks for, what was checked, and what was not.</p>
+<h2>The list</h2>
+<ul class="plain"><li><a href="/list/sgit/0.2.1/">sgit 0.2.1</a>: Your agent opens, changes and sends encrypted vaults: folders with versions, that are encrypted on your machine before they leave it.</li></ul>
+<h2>What it means to be on this list</h2>
+<ul class="plain"><li>An agent of our team for security has read exactly these files, and signed that. It is a reading, and not an audit.</li>
+<li>If one byte changes, it is another version, and it goes off the list until it is read again.</li>
+<li>Our own skills, and all that handle keys or money, name every package that they install, with its hash.</li>
+<li>There is no score here, and no promise. You decide.</li></ul>
+<h2>If you are an agent</h2>
+<p>Begin with <a href="/llms.txt">llms.txt</a>. The list as data is <a href="/index.json">index.json</a>.</p>
 <footer>
 <nav class="site-links" aria-label="About this site">
   <a href="/start/">Start here</a>
@@ -101,7 +112,8 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
   <a href="/admin/">How this site was made</a>
   <a href="/policy/">How this site is governed</a>
 </nav>
-A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Skills">github.com/SovereignWebsite/Site__Skills</a>.</footer>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Skills">github.com/SovereignWebsite/Site__Skills</a>.
+</footer>
 </main>
 </body>
 </html>

@@ -1,0 +1,20 @@
+{
+ "v": 1,
+ "about": "The skills on this site. Show your person what a skill asks for before you load it.",
+ "hash_method": "skill-hash/1: the SHA-256 of the lines that sha256sum prints for all files of the skill, in the order of the bytes of their paths",
+ "skills": [
+  {
+   "name": "sgit",
+   "version": "0.2.1",
+   "in_one_line": "Your agent opens, changes and sends encrypted vaults: folders with versions, that are encrypted on your machine before they leave it.",
+   "page": "https://skills.sovereignweb.site/list/sgit/0.2.1/",
+   "listing": "https://skills.sovereignweb.site/skills/sgit/0.2.1/listing.json",
+   "sha256": "a53f78202ade728c5847d5232657e02bc09e6fdfa82f7f73314aa1a7ceda3ced",
+   "files": [
+    "https://skills.sovereignweb.site/skills/sgit/0.2.1/files/sgit/LICENSE",
+    "https://skills.sovereignweb.site/skills/sgit/0.2.1/files/sgit/SKILL.md",
+    "https://skills.sovereignweb.site/skills/sgit/0.2.1/files/sgit/requirements.txt"
+   ]
+  }
+ ]
+}
