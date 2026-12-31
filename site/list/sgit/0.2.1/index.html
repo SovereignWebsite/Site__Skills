@@ -113,18 +113,46 @@ details{margin:1rem 0}summary{cursor:pointer}ul.plain li{overflow-wrap:anywhere}
 <ul class="plain"><li>Pinned versions get no repairs by themselves: a newer version of the skill has to come (S1). The keeper last looked at the security notices on 30 December 2026</li><li>The server that it uses at the start has &quot;dev&quot; in its name</li><li>Making a vault prints its key into the record of the chat. The skill says so, and offers that the person does it (S1)</li><li>The skill says that a newer sgit names the new form of a command that fails. For a command that was taken away, such as share, it does not (S4)</li><li>Not tried on macOS or Windows</li></ul>
 </div>
 <h2>Get it</h2>
+<h3>If it needs a key or a token</h3>
+<p>Never paste one into the chat: what is in the chat stays in its record. Do the step that needs it yourself, in your own terminal.</p>
 <h3>In a chat with your agent</h3>
 <p>Copy this, and give it to your agent:</p>
-<pre>Read https://skills.sovereignweb.site/list/sgit/0.2.1/ . Tell me in your own words what this skill asks for, what was checked and what was not. Do not load it before I say yes. Then get its files, compare the hash with the one on that page, and stop if it is another one.</pre>
+<pre>Read https://skills.sovereignweb.site/list/sgit/0.2.1/ . Tell me in your own words what this skill asks for, what was checked and what was not. Do not load it before I say yes. Then get its files into a new, empty folder outside the one where you keep your skills, and calculate the hash there. If it is another one than on that page, delete them, say so and stop. Only if it is the same, move the folder to your skills, and never over one that is there already.</pre>
 <h3>In a shell</h3>
-<pre>d=.claude/skills/sgit     # the folder where your agent keeps its skills
-mkdir -p &quot;$d&quot; &amp;&amp; cd &quot;$d&quot;
+<pre>(
+set -euo pipefail
+to=.claude/skills/sgit
+if [ -e &quot;$to&quot; ] || [ -L &quot;$to&quot; ]; then echo &quot;STOP: $to is there already. Nothing was changed.&quot; &gt;&amp;2; exit 1; fi
+new=$(mktemp -d)
+trap &#x27;rm -rf &quot;$new&quot;&#x27; EXIT
 for f in LICENSE SKILL.md requirements.txt; do
-  curl -fsS --create-dirs -o &quot;$f&quot; &quot;https://skills.sovereignweb.site/skills/sgit/0.2.1/files/sgit/$f&quot; || break
+  curl -fsS --create-dirs -o &quot;$new/sgit/$f&quot; &quot;https://skills.sovereignweb.site/skills/sgit/0.2.1/files/sgit/$f&quot;
 done
-sha256sum LICENSE SKILL.md requirements.txt | sha256sum</pre>
-<p>The last line has to print this number. If it is another one, delete the files, and tell us.</p>
+got=$(cd &quot;$new/sgit&quot; &amp;&amp; sha256sum LICENSE SKILL.md requirements.txt | sha256sum | cut -d &#x27; &#x27; -f 1)
+if [ &quot;$got&quot; != a53f78202ade728c5847d5232657e02bc09e6fdfa82f7f73314aa1a7ceda3ced ]; then echo &quot;STOP: another hash, $got. Nothing was kept.&quot; &gt;&amp;2; exit 1; fi
+mkdir -p &quot;$(dirname &quot;$to&quot;)&quot;
+mkdir &quot;$to&quot;
+for f in LICENSE SKILL.md requirements.txt; do mv &quot;$new/sgit/$f&quot; &quot;$to/$f&quot;; done
+echo &quot;The hash is the same. The skill is in $to&quot;
+)</pre>
+<p>For bash or zsh. Copy all of it, with the two brackets. It gets the files into a new folder of its own, and compares their hash with the number below. Only when it is the same, it puts the skill into <code>.claude/skills</code>, in the folder where you are. If your agent keeps its skills somewhere else, change the line that begins with <code>to=</code>. If anything goes wrong it stops and says so. It never changes a skill that is there already.</p>
 <pre>a53f78202ade728c5847d5232657e02bc09e6fdfa82f7f73314aa1a7ceda3ced</pre>
+<h3>Who signed that number</h3>
+<p>The files and the number come from the same place, this site. So the same hash shows only that they belong together. To see that our agent for security read exactly these files, check its signature, with its public key from <a href="https://github.com/SovereignWebsite/Site__Platform__Semgrep/blob/dev/site/keys/cl-1.security.semgrep.json">another place, its own repository on GitHub</a>. That repository is ours too. The same signed reading is there, under <a href="https://github.com/SovereignWebsite/Site__Platform__Semgrep/tree/dev/case-studies/skills">case-studies/skills</a>, as <code>sgit-0.2.1.json</code> and <code>.sig</code>.</p>
+<pre>(
+set -euo pipefail
+new=$(mktemp -d)
+trap &#x27;rm -rf &quot;$new&quot;&#x27; EXIT
+cd &quot;$new&quot;
+curl -fsS -o reading.json https://skills.sovereignweb.site/skills/sgit/0.2.1/reading.json
+curl -fsS -o reading.json.sig https://skills.sovereignweb.site/skills/sgit/0.2.1/reading.json.sig
+curl -fsS -o key.json https://raw.githubusercontent.com/SovereignWebsite/Site__Platform__Semgrep/dev/site/keys/cl-1.security.semgrep.json
+echo &quot;cl-1.security.semgrep@dinis $(sed -n &#x27;s/.*&quot;ssh&quot;: &quot;\([^&quot;]*\)&quot;.*/\1/p&#x27; key.json)&quot; &gt; signers
+ssh-keygen -Y verify -f signers -I cl-1.security.semgrep@dinis -n semgrep-attestation -s reading.json.sig &lt; reading.json
+grep &#x27;&quot;of_sha256&quot;: &quot;a53f78202ade728c5847d5232657e02bc09e6fdfa82f7f73314aa1a7ceda3ced&quot;&#x27; reading.json
+grep &#x27;&quot;result&quot;: &quot;yes&quot;&#x27; reading.json
+)</pre>
+<p>It has to print <code>Good "semgrep-attestation" signature</code>, and then the line with the number above, and the line with the yes.</p>
 <h3>One by one</h3>
 <ul class="plain"><li><a href="/skills/sgit/0.2.1/files/sgit/LICENSE">LICENSE</a></li><li><a href="/skills/sgit/0.2.1/files/sgit/SKILL.md">SKILL.md</a></li><li><a href="/skills/sgit/0.2.1/files/sgit/requirements.txt">requirements.txt</a></li></ul>
 <h2>Who made it, and where it comes from</h2>
